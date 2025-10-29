@@ -1,38 +1,29 @@
-.App {
-  text-align: center;
+@import "tailwindcss";
+
+/* Define o layout principal da aplicação */
+.app-container {
+  display: flex;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Define a área principal à direita da sidebar */
+.content-area {
+  flex-grow: 1; /* Faz a área de conteúdo ocupar o resto da tela */
+  margin-left: 250px; /* Mesma largura da sidebar para não ficar embaixo dela */
+  height: 100vh; /* Ocupa a altura inteira da tela */
+  
+  /* Organiza o Header e o conteúdo da página em uma coluna */
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Esta classe DEVE ser usada como o container principal 
+  DENTRO de cada componente de página (ex: Dashboard.js, Agenda.js)
+*/
+.page-content {
+  flex-grow: 1; /* Faz o conteúdo ocupar todo o espaço abaixo do Header */
+  padding: 2rem;
+  background-color: #f8f9fa; /* Um fundo cinza bem claro */
+  
+  /* Adiciona rolagem vertical apenas a esta área, se necessário */
+  overflow-y: auto;
 }
